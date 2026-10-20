@@ -27,7 +27,9 @@ Miniflux …) eintragen.
   Ausgabeordner (Standard: `public/`).
 - `.github/workflows/build.yml` — baut den Feed täglich um ~06:10 UTC und
   deployt ihn nach GitHub Pages. Lässt sich in den Actions manuell per
-  „Run workflow" auslösen.
+  „Run workflow" auslösen. Der Job `keepalive` macht einen leeren Commit,
+  wenn der letzte älter als 50 Tage ist — sonst deaktiviert GitHub den
+  Zeitplan nach 60 Tagen ohne Repo-Aktivität.
 
 Jeder Feed-Eintrag enthält Titel, Link, Kategorie, Datum, Teaser und
 Artikelbild.
